@@ -4,16 +4,15 @@ env:
   PYTHON_VERSION: "3.8"
   GO_VERSION: "1.23"
 
-on:
-  push:
+on: push
 
 jobs:
   examples_curl:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     steps:
       - name: Checkout source
         uses: actions/checkout@v3
-        with: 
+        with:
           submodules: true
       - name: Setup docker
         uses: docker-practice/actions-setup-docker@master
@@ -38,11 +37,11 @@ jobs:
             conformance/logs
 
   examples_go_py:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     steps:
       - name: Checkout source
         uses: actions/checkout@v3
-        with: 
+        with:
           submodules: true
       - name: Setup docker
         uses: docker-practice/actions-setup-docker@master
@@ -75,11 +74,11 @@ jobs:
             conformance/logs
 
   deployments_k8s:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     steps:
       - name: Checkout source
         uses: actions/checkout@v3
-        with: 
+        with:
           submodules: true
       - name: Setup docker
         uses: docker-practice/actions-setup-docker@master
@@ -114,11 +113,11 @@ jobs:
           sh run-tests.sh
 
   deployments_k8s_network_emulation:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     steps:
       - name: Checkout source
         uses: actions/checkout@v3
-        with: 
+        with:
           submodules: true
       - name: Setup docker
         uses: docker-practice/actions-setup-docker@master
@@ -151,6 +150,6 @@ jobs:
           sed -n '141,143p' deployments/k8s/network-emulation/readme.md > test.sh
           sh test.sh
       - name: Cleanup
-        run: |
+        run: |-
           sed -n '153,157p' deployments/k8s/network-emulation/readme.md > cleanup.sh
           sh cleanup.sh
